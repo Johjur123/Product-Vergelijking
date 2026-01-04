@@ -6,6 +6,17 @@ SolarGuide is an Italian-language product comparison website focused on sunscree
 
 The platform allows users to browse, filter, and compare sunscreen products based on SPF level, product type (mineral/chemical/hybrid), use case (children, face, sport, body), and price range. It features product cards with pros/cons, detailed product information, a methodology section for transparency, and an FAQ section.
 
+## Project Status
+
+**Current Phase**: Prototype (React SPA + Express + MemStorage)
+**Planned Migration**: Astro + Supabase (see `docs/architecture-plan.md`)
+
+### Strategic Direction
+- Current setup serves as proof-of-concept UI
+- Migration planned to content-first stack for SEO and scalability
+- Data model will be split: product facts vs. editorial content
+- Target: Astro (SSG/SSR) + Supabase (Postgres)
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
