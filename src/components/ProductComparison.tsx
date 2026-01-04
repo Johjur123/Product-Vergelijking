@@ -29,8 +29,10 @@ export function ProductComparison({ products, isDataFromDatabase = true }: Produ
     return () => window.removeEventListener('resize', checkDesktop);
   }, []);
 
+  const safeProducts = products ?? [];
+  
   const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
+    return safeProducts.filter((product) => {
       if (filters.spf.length > 0 && !filters.spf.includes(product.spf_level)) {
         return false;
       }
@@ -45,7 +47,7 @@ export function ProductComparison({ products, isDataFromDatabase = true }: Produ
       }
       return true;
     });
-  }, [products, filters]);
+  }, [safeProducts, filters]);
 
   const handleToggleExpand = (productId: string) => {
     setExpandedProductId(current => current === productId ? null : productId);
@@ -55,7 +57,7 @@ export function ProductComparison({ products, isDataFromDatabase = true }: Produ
     ? filteredProducts.find(p => p.id === expandedProductId) 
     : null;
 
-  if (!products || products.length === 0) {
+  if (safeProducts.length === 0) {
     return (
       <section id="prodotti" className="py-12 sm:py-16">
         <div className="container mx-auto px-4 max-w-6xl">
