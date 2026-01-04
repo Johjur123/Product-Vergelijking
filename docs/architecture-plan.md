@@ -517,5 +517,150 @@ export interface ProductWithReview extends Product {
 
 ---
 
-*Document versie: 1.0*  
-*Datum: Januari 2026*
+## 7. Toekomstige Features (Visie)
+
+### 7.1 Prijssynchronisatie (Later)
+
+**Doel:** Automatisch prijzen bijwerken vanuit meerdere webshops.
+
+**Aanpak:**
+```
+┌─────────────────┐    Scheduled    ┌─────────────────┐
+│  Price Scraper  │ ──────────────► │   Supabase      │
+│  (Edge Function │    Dagelijks    │ product_prices  │
+│   of externe    │                 │                 │
+│   service)      │                 └─────────────────┘
+└─────────────────┘                          │
+                                             ▼
+                                    ┌─────────────────┐
+                                    │ Webhook trigger │
+                                    │ → Astro rebuild │
+                                    └─────────────────┘
+```
+
+**Opties voor implementatie:**
+1. **Supabase Edge Functions** - Serverless functies die scheduled draaien
+2. **Externe scraping service** - (bijv. Apify, ScrapingBee) die naar Supabase pusht
+3. **Affiliate netwerk API** - Directe integratie met Awin, TradeDoubler, etc.
+
+**Database design (voorbereid):**
+- `product_prices` tabel met `vendor`, `price`, `captured_at`
+- Historische data voor prijstrends en "laagste prijs ooit" features
+- Automatische `current_price` update in `products` via database trigger
+
+**Aandachtspunten:**
+- Rate limiting bij scraping
+- Fallback naar laatst bekende prijs bij errors
+- Alerting bij significante prijswijzigingen
+
+---
+
+### 7.2 Multi-Source Evidence (Later)
+
+**Doel:** Onderbouw productreviews met meerdere bronnen voor geloofwaardigheid.
+
+**Conceptueel model:**
+```
+products (1) ←→ (N) product_sources
+                    ├── source_type: 'scientific_study' | 'user_review' | 'lab_test' | 'expert_opinion'
+                    ├── source_url: TEXT
+                    ├── source_title: TEXT
+                    ├── credibility_score: INTEGER (1-5)
+                    └── summary: TEXT
+```
+
+**Toekomstige tabel: `product_sources`**
+
+| Kolom | Type | Beschrijving |
+|-------|------|-------------|
+| `id` | UUID | Primary key |
+| `product_id` | UUID FK | Verwijzing naar product |
+| `source_type` | ENUM | Type bron (studie, review, test, expert) |
+| `source_url` | TEXT | Link naar originele bron |
+| `source_title` | TEXT | Titel/naam van de bron |
+| `publication_date` | DATE | Publicatiedatum |
+| `credibility_score` | INTEGER | 1-5 schaal voor betrouwbaarheid |
+| `key_finding` | TEXT | Belangrijkste bevinding |
+| `added_by` | TEXT | Wie heeft dit toegevoegd |
+
+**UI integratie (later):**
+- "Bronnen" sectie in ProductDetail
+- Trust indicators gebaseerd op aantal/kwaliteit bronnen
+- Filter op "wetenschappelijk onderbouwd"
+
+---
+
+### 7.3 Webhook Strategie voor Rebuilds (Bevestigd)
+
+**Trigger → Actie Matrix:**
+
+| Trigger | Webhook Endpoint | Actie |
+|---------|------------------|-------|
+| Product toegevoegd/gewijzigd | `/api/webhook/rebuild` | Full site rebuild |
+| Review gepubliceerd | `/api/webhook/rebuild` | Full site rebuild |
+| FAQ gewijzigd | `/api/webhook/rebuild` | Full site rebuild |
+| Prijs geüpdatet | `/api/webhook/rebuild` | Full site rebuild |
+
+**Supabase Database Webhooks:**
+
+```sql
+-- Webhook trigger voor products tabel
+CREATE OR REPLACE FUNCTION notify_content_change()
+RETURNS TRIGGER AS $$
+BEGIN
+  PERFORM net.http_post(
+    url := 'https://[jouw-deploy-url]/api/webhook/rebuild',
+    headers := '{"Content-Type": "application/json", "Authorization": "Bearer [SECRET]"}'::jsonb,
+    body := jsonb_build_object(
+      'table', TG_TABLE_NAME,
+      'action', TG_OP,
+      'timestamp', now()
+    )
+  );
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Triggers op relevante tabellen
+CREATE TRIGGER products_change AFTER INSERT OR UPDATE OR DELETE ON products
+  FOR EACH ROW EXECUTE FUNCTION notify_content_change();
+
+CREATE TRIGGER reviews_change AFTER INSERT OR UPDATE OR DELETE ON product_reviews
+  FOR EACH ROW EXECUTE FUNCTION notify_content_change();
+
+CREATE TRIGGER faqs_change AFTER INSERT OR UPDATE OR DELETE ON faqs
+  FOR EACH ROW EXECUTE FUNCTION notify_content_change();
+```
+
+**Astro Webhook Endpoint:**
+
+```typescript
+// src/pages/api/webhook/rebuild.ts
+export async function POST({ request }) {
+  const authHeader = request.headers.get('Authorization');
+  
+  if (authHeader !== `Bearer ${import.meta.env.REBUILD_SECRET}`) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+  
+  // Trigger rebuild via hosting platform API
+  // (Vercel, Netlify, of Replit Deployments)
+  await fetch(import.meta.env.DEPLOY_HOOK_URL, { method: 'POST' });
+  
+  return new Response('Rebuild triggered', { status: 200 });
+}
+```
+
+**Debouncing:**
+- Meerdere changes binnen 5 minuten → 1 rebuild
+- Implementeer via queue (bijv. Supabase Edge Function met delay)
+
+**Fallback:**
+- Scheduled rebuild elke 6 uur als backup
+- Manual rebuild knop in admin interface
+
+---
+
+*Document versie: 1.1*  
+*Datum: Januari 2026*  
+*Updates: Prijssynchronisatie visie, Multi-source evidence concept, Webhook strategie bevestigd*

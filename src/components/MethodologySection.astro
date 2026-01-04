@@ -1,0 +1,78 @@
+---
+import { FlaskConical, Scale, Users, ShieldCheck } from 'lucide-react';
+---
+
+<section id="metodologia" class="py-12 sm:py-16 bg-muted/30">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <div class="max-w-3xl mx-auto text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-foreground mb-3" data-testid="text-methodology-title">
+        La Nostra Metodologia
+      </h2>
+      <p class="text-muted-foreground">
+        Come selezioniamo e valutiamo i prodotti che raccomandiamo.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <div class="bg-card border border-border rounded-md p-6">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-2 bg-primary/10 rounded-md">
+            <FlaskConical className="h-6 w-6 text-primary" />
+          </div>
+          <div>
+            <h3 class="font-semibold text-foreground mb-2">Valutazione Scientifica</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              Analizziamo la composizione INCI, i filtri UV utilizzati e le evidenze scientifiche 
+              sulla loro efficacia e sicurezza.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-card border border-border rounded-md p-6">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-2 bg-primary/10 rounded-md">
+            <Users className="h-6 w-6 text-primary" />
+          </div>
+          <div>
+            <h3 class="font-semibold text-foreground mb-2">Test Pratici</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              Testiamo personalmente ogni prodotto valutando texture, assorbimento, 
+              resistenza all'acqua e comfort durante l'uso quotidiano.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-card border border-border rounded-md p-6">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-2 bg-primary/10 rounded-md">
+            <Scale className="h-6 w-6 text-primary" />
+          </div>
+          <div>
+            <h3 class="font-semibold text-foreground mb-2">Analisi Prezzo/Qualità</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              Confrontiamo il rapporto qualità-prezzo considerando efficacia, 
+              quantità di prodotto e durata nel tempo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-card border border-border rounded-md p-6">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 p-2 bg-primary/10 rounded-md">
+            <ShieldCheck className="h-6 w-6 text-primary" />
+          </div>
+          <div>
+            <h3 class="font-semibold text-foreground mb-2">Indipendenza Garantita</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              Non accettiamo prodotti in omaggio né pagamenti per recensioni positive. 
+              I link affiliati non influenzano le nostre valutazioni.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

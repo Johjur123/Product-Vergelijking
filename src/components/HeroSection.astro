@@ -1,0 +1,55 @@
+---
+import { Shield, Search, Heart, Award } from 'lucide-react';
+---
+
+<section class="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-muted/50 to-background">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <div class="text-center max-w-3xl mx-auto">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
+        La Guida Definitiva alle
+        <span class="text-primary"> Creme Solari</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-muted-foreground mb-8 leading-relaxed">
+        Confronti indipendenti, ricerca approfondita e consigli imparziali per proteggere la tua pelle.
+        Nessun contenuto sponsorizzato.
+      </p>
+      
+      <div class="flex flex-wrap justify-center gap-3 mb-10">
+        <a 
+          href="#prodotti" 
+          class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-md font-medium hover-elevate"
+          data-testid="link-products-cta"
+        >
+          <Search className="h-4 w-4" />
+          Confronta Prodotti
+        </a>
+        <a 
+          href="#metodologia" 
+          class="inline-flex items-center gap-2 px-6 py-3 border border-border rounded-md font-medium hover-elevate"
+          data-testid="link-methodology-cta"
+        >
+          La Nostra Metodologia
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+        <div class="flex flex-col items-center p-3 rounded-md bg-card border border-border">
+          <Shield className="h-6 w-6 text-primary mb-2" />
+          <span class="text-xs sm:text-sm text-muted-foreground text-center">Ricerca Indipendente</span>
+        </div>
+        <div class="flex flex-col items-center p-3 rounded-md bg-card border border-border">
+          <Search className="h-6 w-6 text-primary mb-2" />
+          <span class="text-xs sm:text-sm text-muted-foreground text-center">Analisi Approfondita</span>
+        </div>
+        <div class="flex flex-col items-center p-3 rounded-md bg-card border border-border">
+          <Heart className="h-6 w-6 text-primary mb-2" />
+          <span class="text-xs sm:text-sm text-muted-foreground text-center">Nessuno Sponsor</span>
+        </div>
+        <div class="flex flex-col items-center p-3 rounded-md bg-card border border-border">
+          <Award className="h-6 w-6 text-primary mb-2" />
+          <span class="text-xs sm:text-sm text-muted-foreground text-center">Qualità Verificata</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

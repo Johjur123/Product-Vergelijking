@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import MethodologySection from '../components/MethodologySection.astro';
+import Footer from '../components/Footer.astro';
+
+import { ProductComparison } from '../components/ProductComparison';
+import { FAQSection } from '../components/FAQSection';
+
+import { getProductsWithReviews, getFaqs } from '../lib/db';
+
+const products = await getProductsWithReviews();
+const faqs = await getFaqs();
+---
+
+<BaseLayout title="SolarGuide - Confronto Creme Solari Italia">
+  <main>
+    <HeroSection />
+    
+    <ProductComparison 
+      client:load 
+      products={products} 
+    />
+    
+    <MethodologySection />
+    
+    <FAQSection 
+      client:visible 
+      faqs={faqs} 
+    />
+  </main>
+  
+  <Footer />
+</BaseLayout>

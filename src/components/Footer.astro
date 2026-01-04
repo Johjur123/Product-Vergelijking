@@ -1,0 +1,62 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="py-8 sm:py-12 border-t border-border bg-muted/20">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h3 class="font-semibold text-foreground mb-3">SolarGuide</h3>
+        <p class="text-sm text-muted-foreground leading-relaxed">
+          La tua guida indipendente per scegliere la protezione solare più adatta alle tue esigenze.
+        </p>
+      </div>
+      
+      <div>
+        <h3 class="font-semibold text-foreground mb-3">Link Utili</h3>
+        <ul class="space-y-2">
+          <li>
+            <a href="#prodotti" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Confronta Prodotti
+            </a>
+          </li>
+          <li>
+            <a href="#metodologia" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              La Nostra Metodologia
+            </a>
+          </li>
+          <li>
+            <a href="#faq" class="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Domande Frequenti
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="font-semibold text-foreground mb-3">Contatti</h3>
+        <p class="text-sm text-muted-foreground">
+          Per domande o suggerimenti:
+          <br />
+          <a href="mailto:info@solarguide.it" class="hover:text-foreground transition-colors">
+            info@solarguide.it
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-border">
+      <div class="text-xs text-muted-foreground space-y-2">
+        <p>
+          <strong>Nota:</strong> Alcuni link presenti in questa pagina sono link affiliati. 
+          Questo significa che potremmo ricevere una commissione se effettui un acquisto, 
+          senza costi aggiuntivi per te. Le nostre recensioni rimangono sempre indipendenti 
+          e imparziali.
+        </p>
+        <p class="pt-2">
+          &copy; {currentYear} SolarGuide. Tutti i diritti riservati.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
