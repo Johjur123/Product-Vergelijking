@@ -1,0 +1,264 @@
+We ontwerpen een productvergelijkingspagina die:
+✔️ rustig & overzichtelijk voelt
+✔️ direct vertrouwen wekt
+✔️ slim filtert
+✔️ uitlegt zonder te overladen
+✔️ converteert — zonder agressieve sales
+
+We denken mobile-first en schaalbaar.
+
+🧠 Expertpanel – gezamenlijk voorstel
+
+Ik laat elk perspectief kort spreken en bundel daarna het definitieve ontwerp.
+
+🎨 UX / UI Designer
+
+Minder is meer → maximaal 1 idee per scherm
+
+Grote, duidelijke blokken
+
+Veel witruimte
+
+Brede margins
+
+Consistente iconen
+
+Max. 2–3 accentkleuren
+
+“Gebruiker moet binnen 3 seconden snappen wat hij hier kan.”
+
+📱 Mobile-first specialist
+
+Ontwerp eerst mobiel
+
+Sticky filter / sticky CTA
+
+Tabellen “cards” op mobiel (geen horizontale scroll)
+
+Lazy-loading afbeeldingen
+
+Fonts: 16–18px minimum
+
+🧭 Conversion (CRO)
+
+Above-the-fold:
+
+duidelijke titel
+
+korte uitleg
+
+eerste CTA
+
+“Beste keuze” labels
+
+Micro-copy (“Waarom wij dit aanraden”)
+
+Risico-verminderende elementen (transparantie, bronnen)
+
+Schaarste niet faken — betrouwbaarheid boven alles
+
+✍️ Content strategist
+
+Korte paragrafen (max 3–4 regels)
+
+Bullet points
+
+Eerst conclusie, dan detail
+
+Vermijd marketingtaal
+
+Transparant over affiliate
+
+🔍 SEO / E-E-A-T
+
+H1: intentiegericht (“Migliori creme solari 2026”)
+
+Subheads met zoekintentie: bambini, viso, SPF 50, economiche
+
+FAQ-schema
+
+Auteur + methodologie
+
+Datum laatste update
+
+⚙️ Performance / Dev
+
+Geen zware page builders
+
+SSR / statisch waar mogelijk
+
+WebP beelden
+
+< 150kb critical CSS/JS
+
+Tabellen genereren uit data — niet hardcoded
+
+🏗 Definitief pagina-ontwerp (voor je agent)
+
+Ik schrijf het alsof dit een functioneel ontwerp is.
+
+1️⃣ Hero / Above-the-fold
+
+Doel: direct duidelijkheid + rust.
+
+H1:
+“Le migliori creme solari del 2026 (testate e confrontate)”
+
+2–3 regels uitleg:
+“Abbiamo confrontato protezione, ingredienti, prezzo e facilità d’uso…”
+
+Trust chips:
+✔️ Fonti citate
+✔️ Aggiornato: gennaio 2026
+✔️ Nessuna affermazione medica
+
+CTA buttons (secundair, niet schreeuwerig):
+🔎 “Vai direttamente al confronto”
+📚 “Come scegliamo”
+
+2️⃣ Filter / Finder (sticky)
+
+Simpel — maximaal 4 opties:
+
+SPF: 30 / 50 / 50+
+
+Tipo: minerale / chimico
+
+Uso: bambini / viso / sport
+
+Prezzo: € – €€
+
+Button: Applica
+
+Filters moeten NIETS verbergen dat je niet uitlegt.
+
+3️⃣ Vergelijkingstabel
+
+Desktop = tabel
+Mobiel = cards
+
+Kolommen:
+
+| Prodotto | SPF | Tipo | Pro | Contro | Prezzo | Vai al negozio |
+
+Extra:
+
+kleine badge:
+⭐ Miglior qualità
+💸 Miglior prezzo
+🌿 Sensibili
+
+Belangrijk:
+
+✔️ prijzen uit database
+✔️ geen “valse” kortingen
+✔️ vermeld: “Prezzi aggiornati periodicamente”
+
+4️⃣ Product-sections (uitklapbaar)
+
+Voor elk product:
+
+Titel + mini-badge
+
+“Perché ci piace”
+
+“Quando NON è adatto”
+
+Ingredienti rilevanti (neutraal)
+
+Eventuali avvertenze (con fonte)
+
+Link: “Vedi fonte”
+
+Kort, to-the-point. Gebruik bullets.
+
+5️⃣ Methodologie (transparantie)
+
+Blok met:
+
+come raccogliamo i dati
+
+come valutiamo i rischi
+
+limiti (non siamo medici)
+
+come guadagniamo (affiliate disclosure)
+
+Dit bouwt E-E-A-T enorm op.
+
+6️⃣ FAQ (SEO + geruststelling)
+
+3–6 vragen:
+
+“Meglio SPF 30 o 50?”
+
+“Le creme minerali sono più sicure?”
+
+“Posso usare la stessa crema per bambini?”
+
+Antwoorden neutraal, zonder bangmakerij.
+
+7️⃣ Footer trust
+
+Autore
+
+Data ultimo aggiornamento
+
+Contatti
+
+Link alla privacy
+
+Nota: “Informazioni solo a scopo informativo”
+
+🧩 Richtlijnen voor je agent
+Typography
+
+Titel: 28–36
+
+Body: 16–18
+
+Regelafstand ruim
+
+Max breedte tekst: 720–800px
+
+Kleuren
+
+1 primaire
+
+1 secundaire
+
+veel wit
+
+subtiele grijze borders
+
+Interactie
+
+Animaties licht en snel
+
+Alles moet klikbaar aanvoelen, maar niet schreeuwen
+
+Filters zijn duidelijk resetbaar
+
+Toegankelijkheid
+
+Contrast AA
+
+Alt-teksten
+
+Knoppen minimaal 44px hoog
+
+Risks (als je afwijkt)
+
+Critical
+
+te veel tekst → mensen haken af
+
+drukke tabellen → chaos
+
+agressieve affiliate → verlies van vertrouwen
+
+Medium
+
+te veel filters
+
+ongefundeerde claims
