@@ -1,0 +1,112 @@
+Super bedankt voor de opzet — echt goed werk. De UI-flow, componentstructuur en overall kwaliteit zijn sterk en helpen ons enorm om het concept te visualiseren.
+
+We hebben hier samen strategisch naar gekeken en willen graag een paar dingen bijsturen zodat het beter aansluit op de lange-termijnarchitectuur die we voor ogen hebben.
+
+🔧 1. Huidige setup zien we als prototype, niet als eindbasis
+
+De huidige stack (React SPA + Express + in-memory storage) is 👍 voor demo,
+maar niet geschikt als fundament voor SEO, schaalbaarheid en onderhoud.
+
+We willen dit dus positioneren als:
+
+Proof-of-concept UI
+en niet verder uitbreiden op deze backend.
+
+🌐 2. We willen naar een “content-first” stack (SEO + snelheid)
+
+In plaats van SPA → API renderen in de browser
+willen we:
+
+✔️ server-rendered / statisch waar mogelijk
+✔️ content zichtbaar in HTML bij eerste load
+✔️ minimale JS
+
+Voorkeurstack:
+
+➡️ Astro (voorkeur)
+of Next.js (met SSG/SSR)
+
+🗄️ 3. Data hoort niet in memory — maar in externe database
+
+Geen MemStorage voor productie.
+
+Target:
+
+➡️ Supabase (Postgres + API)
+
+Dit geeft ons:
+
+consistente data
+
+auth en security
+
+logging & backups
+
+API-gedreven werken
+
+Voor nu: liever geen custom Express-API tenzij echt nodig.
+
+🧩 4. Data scheiden van redactionele content
+
+In het huidige Product-type staan:
+
+feiten
+
+mening
+
+analyse
+
+waarschuwingen
+
+We willen dit scheiden:
+
+Product / Data (DB)
+
+naam
+
+merk
+
+eigenschappen
+
+prijs
+
+Content / Research (apart)
+
+pros/cons
+
+waarom we het aanraden
+
+waarschuwingen
+
+uitleg
+
+Reden: beter beheerbaar, minder risico, beter herbruikbaar.
+
+🏗️ 5. UI kunnen we grotendeels hergebruiken 👍
+
+Wat we graag behouden:
+
+✔️ Hero / structuur
+✔️ Filter UX
+✔️ Desktop-tabel vs mobile-cards
+✔️ Methodologie-sectie
+✔️ Accordion FAQ
+✔️ Tailwind / shadcn
+
+Maar dan:
+
+➡️ opnieuw geplaatst in Astro/Next
+➡️ gevoed met data via API
+➡️ zonder zware SPA-architectuur.
+
+🚦 6. Concrete actiepunten
+
+1️⃣ Stoppen met uitbreiden van huidige Express/SPA setup
+2️⃣ Nieuwe basis opzetten in Astro (of Next)
+3️⃣ Supabase aansluiten als data-bron
+4️⃣ UI-componenten migreren / hergebruiken
+5️⃣ Product-model opsplitsen (feiten vs content)
+
+We denken dat dit uiteindelijk eenvoudiger, sneller en beter schaalbaar is.
+
+Laat vooral weten wat je nodig hebt (schema’s, endpoints, voorbeelden) — dan leveren we dat aan 👍
