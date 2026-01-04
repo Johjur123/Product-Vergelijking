@@ -86,9 +86,11 @@ export function ProductCard({ product, isExpanded, onToggleExpand }: ProductCard
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-border gap-2 flex-wrap">
         <div>
           <span className="text-xl font-bold text-foreground" data-testid={`text-price-${product.id}`}>
-            {product.current_price ? `€${product.current_price.toFixed(2)}` : 'N/A'}
+            {product.current_price ? `€${product.current_price.toFixed(2)}` : 'Prezzo non disponibile'}
           </span>
-          <span className="text-xs text-muted-foreground ml-1">{product.price_range}</span>
+          {product.current_price && (
+            <span className="text-xs text-muted-foreground ml-1">{product.price_range}</span>
+          )}
         </div>
         <div className="flex gap-2">
           <Button 

@@ -75,10 +75,17 @@ export function FilterPanel({ filters, onChange, productCount }: FilterPanelProp
         <Button
           variant="outline"
           onClick={() => setIsOpen(!isOpen)}
-          className="w-full justify-between"
+          className="w-full justify-between gap-2"
           data-testid="button-toggle-filters"
         >
-          <span>Filtri {hasActiveFilters && `(${filters.spf.length + filters.type.length + filters.useCase.length + filters.priceRange.length})`}</span>
+          <span className="flex items-center gap-2">
+            Filtri
+            {hasActiveFilters && (
+              <Badge variant="secondary" className="text-xs px-2 py-0.5">
+                {filters.spf.length + filters.type.length + filters.useCase.length + filters.priceRange.length} attivi
+              </Badge>
+            )}
+          </span>
           {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         </Button>
       </div>

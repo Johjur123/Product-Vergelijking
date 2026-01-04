@@ -9,8 +9,8 @@ import { FAQSection } from '../components/FAQSection';
 
 import { getProductsWithReviews, getFaqs } from '../lib/db';
 
-const products = await getProductsWithReviews();
-const faqs = await getFaqs();
+const productsResult = await getProductsWithReviews();
+const faqsResult = await getFaqs();
 ---
 
 <BaseLayout title="SolarGuide - Confronto Creme Solari Italia">
@@ -19,14 +19,15 @@ const faqs = await getFaqs();
     
     <ProductComparison 
       client:load 
-      products={products} 
+      products={productsResult.data} 
+      isDataFromDatabase={productsResult.isFromDatabase}
     />
     
     <MethodologySection />
     
     <FAQSection 
       client:visible 
-      faqs={faqs} 
+      faqs={faqsResult.data} 
     />
   </main>
   

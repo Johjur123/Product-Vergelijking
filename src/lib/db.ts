@@ -19,12 +19,17 @@ function getPool(): pg.Pool | null {
   return pool;
 }
 
-export async function getProductsWithReviews(): Promise<ProductWithReview[]> {
+export interface DataResult<T> {
+  data: T;
+  isFromDatabase: boolean;
+}
+
+export async function getProductsWithReviews(): Promise<DataResult<ProductWithReview[]>> {
   const db = getPool();
   
   if (!db) {
     const { mockProducts } = await import('../data/mockData');
-    return mockProducts;
+    return { data: mockProducts, isFromDatabase: false };
   }
 
   try {
@@ -48,7 +53,7 @@ export async function getProductsWithReviews(): Promise<ProductWithReview[]> {
       ORDER BY p.created_at DESC
     `);
 
-    return result.rows.map(row => ({
+    const products = result.rows.map(row => ({
       id: row.id,
       slug: row.slug,
       name: row.name,
@@ -78,19 +83,21 @@ export async function getProductsWithReviews(): Promise<ProductWithReview[]> {
         last_reviewed_at: row.last_reviewed_at,
       } : null,
     }));
+    
+    return { data: products, isFromDatabase: true };
   } catch (error) {
     console.error('Database error:', error);
     const { mockProducts } = await import('../data/mockData');
-    return mockProducts;
+    return { data: mockProducts, isFromDatabase: false };
   }
 }
 
-export async function getFaqs(): Promise<FAQ[]> {
+export async function getFaqs(): Promise<DataResult<FAQ[]>> {
   const db = getPool();
   
   if (!db) {
     const { mockFaqs } = await import('../data/mockData');
-    return mockFaqs;
+    return { data: mockFaqs, isFromDatabase: false };
   }
 
   try {
@@ -98,10 +105,10 @@ export async function getFaqs(): Promise<FAQ[]> {
       SELECT * FROM faqs ORDER BY sort_order ASC
     `);
 
-    return result.rows;
+    return { data: result.rows, isFromDatabase: true };
   } catch (error) {
     console.error('Database error:', error);
     const { mockFaqs } = await import('../data/mockData');
-    return mockFaqs;
+    return { data: mockFaqs, isFromDatabase: false };
   }
 }

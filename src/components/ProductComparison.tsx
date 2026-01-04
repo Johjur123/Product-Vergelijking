@@ -1,15 +1,18 @@
 import { useState, useMemo, useEffect } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import type { ProductWithReview, FilterState } from '../types/database';
 import { FilterPanel } from './FilterPanel';
 import { ProductCard } from './ProductCard';
 import { ProductTable } from './ProductTable';
 import { ProductDetail } from './ProductDetail';
+import { Card } from './ui/card';
 
 interface ProductComparisonProps {
   products: ProductWithReview[];
+  isDataFromDatabase?: boolean;
 }
 
-export function ProductComparison({ products }: ProductComparisonProps) {
+export function ProductComparison({ products, isDataFromDatabase = true }: ProductComparisonProps) {
   const [filters, setFilters] = useState<FilterState>({
     spf: [],
     type: [],
@@ -52,6 +55,24 @@ export function ProductComparison({ products }: ProductComparisonProps) {
     ? filteredProducts.find(p => p.id === expandedProductId) 
     : null;
 
+  if (!products || products.length === 0) {
+    return (
+      <section id="prodotti" className="py-12 sm:py-16">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <Card className="p-8 text-center">
+            <AlertTriangle className="h-12 w-12 text-amber-500 mx-auto mb-4" />
+            <h2 className="text-xl font-semibold text-foreground mb-2">
+              Servizio temporaneamente non disponibile
+            </h2>
+            <p className="text-muted-foreground max-w-md mx-auto">
+              Stiamo aggiornando il nostro catalogo prodotti. Riprova tra qualche minuto.
+            </p>
+          </Card>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="prodotti" className="py-12 sm:py-16">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -62,6 +83,11 @@ export function ProductComparison({ products }: ProductComparisonProps) {
           <p className="text-muted-foreground">
             {filteredProducts.length} prodotti trovati
           </p>
+          {!isDataFromDatabase && (
+            <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
+              Dati di esempio - collegamento al database in corso
+            </p>
+          )}
         </div>
 
         <FilterPanel 

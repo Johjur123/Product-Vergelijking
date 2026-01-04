@@ -99,9 +99,11 @@ export function ProductTable({ products, expandedProductId, onToggleExpand }: Pr
                 </td>
                 <td className="text-right p-3">
                   <div className="font-bold text-foreground" data-testid={`text-price-table-${product.id}`}>
-                    {product.current_price ? `€${product.current_price.toFixed(2)}` : 'N/A'}
+                    {product.current_price ? `€${product.current_price.toFixed(2)}` : 'Prezzo non disponibile'}
                   </div>
-                  <span className="text-xs text-muted-foreground">{product.price_range}</span>
+                  {product.current_price && (
+                    <span className="text-xs text-muted-foreground">{product.price_range}</span>
+                  )}
                 </td>
                 <td className="p-3">
                   <div className="flex items-center justify-center gap-2">
