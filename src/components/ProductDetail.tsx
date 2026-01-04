@@ -17,19 +17,23 @@ export function ProductDetail({ product, review }: ProductDetailProps) {
       id={`detail-product-${product.id}`}
     >
       <div className="grid md:grid-cols-2 gap-6">
-        <div>
-          <h4 className="font-semibold text-foreground mb-2">Perché ci piace</h4>
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            {review.why_we_like_it}
-          </p>
-        </div>
+        {review.why_we_like_it && (
+          <div>
+            <h4 className="font-semibold text-foreground mb-2">Perché ci piace</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {review.why_we_like_it}
+            </p>
+          </div>
+        )}
 
-        <div>
-          <h4 className="font-semibold text-foreground mb-2">Quando non è adatto</h4>
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            {review.when_not_suitable}
-          </p>
-        </div>
+        {review.when_not_suitable && (
+          <div>
+            <h4 className="font-semibold text-foreground mb-2">Quando non è adatto</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {review.when_not_suitable}
+            </p>
+          </div>
+        )}
       </div>
 
       {review.key_ingredients && review.key_ingredients.length > 0 && (

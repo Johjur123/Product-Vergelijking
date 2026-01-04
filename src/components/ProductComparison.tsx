@@ -49,7 +49,7 @@ export function ProductComparison({ products }: ProductComparisonProps) {
   };
 
   const expandedProduct = expandedProductId 
-    ? products.find(p => p.id === expandedProductId) 
+    ? filteredProducts.find(p => p.id === expandedProductId) 
     : null;
 
   return (

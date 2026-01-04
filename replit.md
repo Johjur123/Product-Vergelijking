@@ -8,14 +8,17 @@ The platform allows users to browse, filter, and compare sunscreen products base
 
 ## Project Status
 
-**Current Phase**: Prototype (React SPA + Express + MemStorage)
-**Planned Migration**: Astro + Supabase (see `docs/architecture-plan.md`)
+**Current Phase**: Dual Architecture (React SPA Prototype + Astro Migration)
 
-### Strategic Direction
-- Current setup serves as proof-of-concept UI
-- Migration planned to content-first stack for SEO and scalability
-- Data model will be split: product facts vs. editorial content
-- Target: Astro (SSG/SSR) + Supabase (Postgres)
+### Active Systems
+1. **React SPA Prototype** (client/ + server/) - Currently running on port 5000
+2. **Astro Static Site** (src/) - Ready for production deployment
+
+### Architecture Migration Complete
+- Astro project structure created in `src/` directory
+- PostgreSQL database configured with production schema
+- React islands for interactive components (filters, FAQ accordion)
+- Static rendering for SEO-critical content (hero, methodology, footer)
 
 ## User Preferences
 
@@ -23,122 +26,151 @@ Preferred communication style: Simple, everyday language.
 
 ## System Architecture
 
-### Frontend Architecture
+### Astro Architecture (Production - src/)
 
-**Framework**: React 18 with TypeScript
-- Single-page application using Vite as the build tool
-- Client-side routing with Wouter (lightweight router)
-- State management via TanStack React Query for server state
-- Local component state with React hooks for UI state (filters, expanded cards)
+**Framework**: Astro 5.x with React Islands
+- Static Site Generation (SSG) for SEO optimization
+- React components with `client:load` / `client:visible` for interactivity
+- TypeScript throughout
 
-**UI Component Library**: shadcn/ui with Radix UI primitives
-- Pre-built accessible components configured in `components.json`
-- New York style variant with neutral base colors
-- CSS variables for theming with light/dark mode support
-- Tailwind CSS for styling with custom configuration
+**Directory Structure**:
+```
+src/
+├── pages/            # Astro pages (.astro)
+│   └── index.astro   # Homepage
+├── layouts/          # Astro layouts
+│   └── BaseLayout.astro
+├── components/       # Mixed Astro + React
+│   ├── *.astro       # Static components (Hero, Methodology, Footer)
+│   ├── *.tsx         # React islands (ProductComparison, FilterPanel, FAQSection)
+│   └── ui/           # shadcn/ui components
+├── lib/              # Utilities
+│   ├── db.ts         # PostgreSQL data fetching
+│   ├── utils.ts      # cn() and other utilities
+│   └── product-utils.ts
+├── types/            # TypeScript types
+│   └── database.ts   # Product, Review, FAQ types
+├── data/             # Mock data for fallback
+│   ├── mockData.ts
+│   ├── getProducts.ts
+│   └── getFaqs.ts
+└── styles/           # Global CSS
+    └── global.css
+```
 
-**Design System**:
-- Mobile-first responsive design
-- Typography: 16-18px minimum for readability
-- Generous whitespace and breathing room
-- Maximum 2-3 accent colors
-- Component-based architecture with reusable UI primitives
+**Static Components** (Server-rendered, no JS):
+- `HeroSection.astro`: Trust badges, CTAs
+- `MethodologySection.astro`: How we evaluate products
+- `Footer.astro`: Links, affiliate disclosure
 
-**Key Frontend Components**:
-- `HeroSection`: Above-the-fold content with trust badges
-- `FilterPanel`: Product filtering with collapsible mobile support
-- `ProductComparison`: Orchestrates card/table view based on device
-- `ProductCard`: Mobile-friendly product display
-- `ProductTable`: Desktop table view
-- `ProductDetail`: Expanded product information
-- `MethodologySection`: Transparency about selection criteria
-- `FAQSection`: Accordion-based FAQ display
+**React Islands** (Client-interactive):
+- `ProductComparison.tsx`: Filter state, expand/collapse
+- `FilterPanel.tsx`: Multi-select filters
+- `ProductCard.tsx` / `ProductTable.tsx`: Product display
+- `FAQSection.tsx`: Accordion
 
-### Backend Architecture
+### React SPA Prototype (client/ + server/)
 
-**Framework**: Express.js with TypeScript
-- RESTful API design
-- HTTP server with middleware for JSON parsing and logging
-- Development mode uses Vite middleware for HMR
-- Production serves static files from dist/public
+**Framework**: React 18 with Vite
+- Express.js backend with in-memory storage
+- Wouter routing, TanStack Query for data fetching
+- Currently running for development/preview
 
-**API Endpoints**:
-- `GET /api/products` - Retrieve all products
-- `GET /api/products/:id` - Retrieve single product
-- `GET /api/faqs` - Retrieve FAQ items
+**Key Files**:
+- `client/src/App.tsx`: Main SPA entry
+- `server/index.ts`: Express server
+- `server/storage.ts`: In-memory storage implementation
 
-**Storage Layer**: Abstracted via `IStorage` interface
-- Current implementation: In-memory storage (`MemStorage`)
-- Designed for easy swap to database storage (Postgres via Drizzle)
-- Sample data seeded on initialization
+### Database Architecture
 
-### Data Storage
+**PostgreSQL** (Replit built-in):
+- Connection via `DATABASE_URL` environment variable
+- Direct `pg` library queries (no Supabase)
 
-**Schema Definition**: Drizzle ORM with PostgreSQL dialect
-- User table with UUID primary keys
-- Type definitions for Products, FAQs, Filters
-- Schema located in `shared/schema.ts` for full-stack type sharing
+**Schema** (Created via SQL):
+```sql
+-- Enums
+spf_level: '30' | '50' | '50+'
+product_type: 'mineral' | 'chemical' | 'hybrid'
+price_range: '€' | '€€' | '€€€'
+product_badge: 'best_quality' | 'best_price' | 'sensitive_skin'
+review_status: 'draft' | 'published'
 
-**Product Data Model**:
-- Core fields: id, name, brand, imageUrl, spf, type, useCase, priceRange, price
-- Content fields: pros, cons, whyWeLikeIt, whenNotSuitable, keyIngredients
-- Optional: badge (best_quality/best_price/sensitive_skin), warnings, sourceUrl, affiliateUrl
+-- Tables
+products         # Factual product data
+product_reviews  # Editorial content (one published per product)
+faqs             # FAQ entries with sort order
+product_prices   # Future: price history tracking
+```
 
-**Database Configuration**: Drizzle Kit for migrations
-- Configuration in `drizzle.config.ts`
-- Requires `DATABASE_URL` environment variable
-- Migrations output to `./migrations` directory
+**Data Separation**:
+- `products` table: Objective facts (name, brand, SPF, type, price)
+- `product_reviews` table: Editorial opinions (pros, cons, why we like it)
+- One-to-one constraint: Only one published review per product
 
-### Build System
+### API Endpoints (Prototype)
 
-**Development**: 
-- `tsx` for TypeScript execution
-- Vite dev server with HMR
-- Replit-specific plugins for development (cartographer, dev-banner, error overlay)
+- `GET /api/products` - All products with pros/cons
+- `GET /api/products/:id` - Single product detail
+- `GET /api/faqs` - FAQ list
 
-**Production Build**:
-- Custom build script (`script/build.ts`)
-- Vite builds frontend to `dist/public`
-- esbuild bundles server with selective dependency bundling
-- Output: `dist/index.cjs`
+### Build Configuration
+
+**Astro Config** (`astro.config.mjs`):
+- React integration for islands
+- Tailwind integration
+- Port 5000 for preview
+
+**Workflows**:
+- `npm run dev` - React prototype (Express + Vite)
+- `npm run dev:astro` - Astro development server
+- `npm run build:astro` - Production build
 
 ### Path Aliases
 
-Configured in both TypeScript and Vite:
-- `@/*` → `./client/src/*`
-- `@shared/*` → `./shared/*`
-- `@assets/*` → `./attached_assets/*`
+```typescript
+// TypeScript / Vite (React SPA)
+'@/*' → './client/src/*'
+'@shared/*' → './shared/*'
+'@assets/*' → './attached_assets/*'
+
+// Astro (configured in astro.config.mjs)
+Relative imports within src/
+```
 
 ## External Dependencies
 
-### UI Framework
-- **Radix UI**: Full suite of accessible primitive components (accordion, dialog, select, tabs, etc.)
-- **shadcn/ui**: Pre-styled component library built on Radix
-- **Tailwind CSS**: Utility-first CSS framework
-- **Lucide React**: Icon library
+### Core Framework
+- **Astro**: Static site generator with island architecture
+- **React 18**: Interactive islands
+- **TypeScript**: Type safety
 
-### Data & State
-- **TanStack React Query**: Server state management and caching
+### UI
+- **Tailwind CSS**: Utility-first styling
+- **shadcn/ui**: Component library (Card, Button, Badge)
+- **Radix UI**: Accessible primitives
+- **Lucide React**: Icons
+
+### Data
+- **pg**: PostgreSQL client
 - **Zod**: Schema validation
-- **Drizzle ORM**: TypeScript-first ORM for database operations
-- **drizzle-zod**: Zod schema generation from Drizzle schemas
 
-### Backend
-- **Express.js**: Web framework
-- **PostgreSQL**: Database (via `DATABASE_URL`)
-- **connect-pg-simple**: Session storage for PostgreSQL
+### Build
+- **Vite**: Development server
+- **esbuild**: Production bundling
 
-### Build Tools
-- **Vite**: Frontend build tool and dev server
-- **esbuild**: Server bundling
-- **TypeScript**: Type checking and compilation
-- **PostCSS/Autoprefixer**: CSS processing
+## Key Design Decisions
 
-### Utilities
-- **wouter**: Lightweight client-side routing
-- **class-variance-authority**: Component variant management
-- **clsx/tailwind-merge**: Conditional className utilities
-- **date-fns**: Date formatting
-- **embla-carousel-react**: Carousel component
-- **react-hook-form**: Form handling
-- **vaul**: Drawer component
+1. **Islands Architecture**: Only interactive components ship JS
+2. **Data/Editorial Split**: Separate tables for facts vs. opinions
+3. **SEO First**: Static rendering for content, hydration for filters
+4. **Mobile First**: Cards on mobile, table on desktop
+5. **Trust Focus**: Methodology section, no sponsored content claims
+
+## Recent Changes
+
+- 2026-01-04: Created Astro project structure
+- 2026-01-04: Configured PostgreSQL database with production schema
+- 2026-01-04: Migrated static components to Astro
+- 2026-01-04: Created React islands for interactive features
+- 2026-01-04: Added data fetching layer with mock fallback
